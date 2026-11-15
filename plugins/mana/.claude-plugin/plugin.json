@@ -1,6 +1,6 @@
 {
   "name": "mana",
-  "version": "1.0.0-0289872b9861",
+  "version": "1.0.0-ca25a31eeb0d",
   "description": "The Mana knowledge store: the storing rules at session start, a storing checkpoint before a stop, and the Mana skills.",
   "author": {
     "name": "Mana"

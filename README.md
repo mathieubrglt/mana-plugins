@@ -2,10 +2,10 @@
 
 This repository is a Claude Code plugin marketplace. It holds two plugins:
 
-- `mana`: the Mana store at https://mcp.mana.scalarmind.com.
-- `mana-dev`: the Mana store at https://mcp.mana-dev.scalarmind.com.
+- `mana`: the Mana service at https://mana.scalarmind.com. Install this one.
+- `mana-dev`: the development service at https://mcp.mana-dev.scalarmind.com, for its testers only.
 
-Install one of the two. The plugin connects the Mana MCP server. At the start of each session, it gives the agent the Mana storing rules. After 10 prompts of the person, it asks the agent to store its work in Mana before the agent stops, at most twice in a session. It also installs the Mana skills.
+Install `mana` unless you test the development service. The plugin connects the Mana MCP server. At the start of each session, it gives the agent the Mana storing rules. After 10 prompts of the person, it asks the agent to store its work in Mana before the agent stops, at most twice in a session. It also installs the Mana skills.
 
 The Mana repository generates these files with `scripts/publish-plugin.mjs`. Do not edit them here.
 
@@ -17,6 +17,8 @@ Run these two commands in a Claude Code session:
 /plugin marketplace add mathieubrglt/mana-plugins
 /plugin install mana@mana-plugins
 ```
+
+If you added the Mana server by hand before, remove that setup first: https://mana.scalarmind.com/docs/remove.
 
 Then run `/mcp`, select the Mana server, and sign in.
 
@@ -50,3 +52,7 @@ First run `/mcp`, select the Mana server, and clear its authentication, because 
 ## What the checkpoint reads
 
 The checkpoint reads the session transcript on your machine only to count your prompts. It prints nothing from the transcript and sends nothing, so no content leaves the machine. It asks after 10 prompts since the session started or since its last checkpoint, and at most twice in a session. When it cannot read or keep its count, it lets the stop go through.
+
+## More
+
+The guides: https://mana.scalarmind.com/docs/claude-code.
