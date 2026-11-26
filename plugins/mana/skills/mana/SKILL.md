@@ -99,6 +99,14 @@ setting short: the standing instructions carry every setting in a bounded
 space, and a long one pushes others out. A setting is knowledge, not
 access: it never widens what anyone may read.
 
+## Dismiss and delete
+
+- `mana_memory_dismiss` hides a memory from search and keeps it as a
+  rejected revision.
+- An admin delete in the Library removes the memory, its earlier revisions
+  and its evidence. It can be restored for the recovery window, and is then
+  erased. No agent deletes: when asked to delete, say that an admin does it.
+
 ## Status
 
 Call `mana_standing_instructions` and summarize it: the highlight first,
