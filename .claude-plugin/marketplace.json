@@ -1,23 +1,17 @@
 {
   "name": "mana-plugins",
   "owner": {
-    "name": "Mana"
+    "name": "ScalarMind"
   },
   "metadata": {
-    "description": "The Mana plugins for Claude Code."
+    "description": "Mana Memory for Claude Code."
   },
   "plugins": [
     {
       "name": "mana",
-      "source": "./plugins/mana",
-      "description": "The Mana knowledge store: the storing rules at session start, a storing checkpoint before a stop, and the Mana skills.",
-      "version": "1.0.0-81ff49aa3e55"
-    },
-    {
-      "name": "mana-dev",
-      "source": "./plugins/mana-dev",
-      "description": "The Mana development store: the storing rules at session start, a storing checkpoint before a stop, and the Mana skills.",
-      "version": "1.0.0-3268d71a0608"
+      "source": "./",
+      "description": "Mana Memory: governed team memory for Claude Code. It connects the Mana MCP server, gives the storing rules at session start, asks for a storing checkpoint before a stop, and installs the Mana skills.",
+      "version": "1.0.0"
     }
   ]
 }

@@ -1,13 +1,19 @@
-# Mana plugins for Claude Code
+# Mana Memory for Claude Code
 
-This repository is a Claude Code plugin marketplace. It holds two plugins:
-
-- `mana`: the Mana service at https://mana.scalarmind.com. Install this one.
-- `mana-dev`: the development service at https://mcp.mana-dev.scalarmind.com, for its testers only.
-
-Install `mana` unless you test the development service. The plugin connects the Mana MCP server. At the start of each session, it gives the agent the Mana storing rules. After 10 prompts of the person, it asks the agent to store its work in Mana before the agent stops, at most twice in a session. It also installs the Mana skills.
+This plugin connects Claude Code to Mana, governed memory for a team (https://mana.scalarmind.com). It runs, sends and fetches only what this file lists.
 
 The Mana repository generates these files with `scripts/publish-plugin.mjs`. Do not edit them here.
+
+## What it runs and sends
+
+- The Mana MCP server at https://mcp.mana.scalarmind.com (Streamable HTTP, OAuth sign-in with `/mcp`). The agent sends it the searches, questions and memories that you ask it to read or store. Mana answers only with what your account may read.
+- At each session start, `hooks/session-start.sh` prints the Mana storing rules in `hooks/rules.md` as session context. It sends nothing.
+- At each stop, `hooks/checkpoint.sh` counts your prompts in the session transcript on your machine. After 10 prompts it asks the agent to store its work in Mana, at most twice in a session. It prints nothing from the transcript and sends nothing, so no content leaves your machine through it.
+- The skills `mana`, `mana-learning` and `mana-deepsearch` instruct the agent. Two scripts run only when you ask: `skills/mana/scripts/autosync.sh` keeps one crontab line that runs the local Mana command-line sync on your machine, and `skills/mana-learning/scripts/check_learning.py` checks the format of a learning on your machine and sends nothing.
+
+## What it fetches
+
+Nothing at install or at session start. The MCP server is the only network destination.
 
 ## Install it for yourself
 
@@ -55,4 +61,4 @@ The checkpoint reads the session transcript on your machine only to count your p
 
 ## More
 
-The guides: https://mana.scalarmind.com/docs/claude-code.
+Guides: https://mana.scalarmind.com/docs/claude-code. Privacy: https://mana.scalarmind.com/privacy. Support: https://mana.scalarmind.com/support.

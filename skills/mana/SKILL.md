@@ -126,8 +126,7 @@ revokes access from Settings.
 When the Mana plugin for Claude Code is installed, those steps do not turn
 it off: the plugin holds the server, the skills, and the rules. Tell the
 person to run `/mcp`, select the Mana server, and clear its authentication
-first. Then tell them to run `/plugin uninstall mana@mana-plugins`, or
-`/plugin uninstall mana-dev@mana-plugins` for the dev plugin. When
+first. Then tell them to run `/plugin uninstall mana@mana-plugins`. When
 the managed settings require the plugin, the person cannot remove it: say
 that only an admin can, in the managed settings. Do not say that Mana is
 off while the plugin is on.
